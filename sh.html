@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Fervel Fest</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body class="bg-gray-100 text-gray-700">
+
+  <!-- Navbar -->
+  <nav class="bg-white shadow-sm p-4 sticky top-0 z-50">
+    <div class="container flex justify-between items-center">
+      <a href="#" class="text-2xl font-bold text-gray-900">Fervel Fest 2024</a>
+      <div class="space-x-4">
+        <a href="#about" class="text-gray-600 hover:text-indigo-600 transition-colors">About</a>
+        <a href="#parties" class="text-gray-600 hover:text-indigo-600 transition-colors">Parties</a>
+        <a href="#games" class="text-gray-600 hover:text-indigo-600 transition-colors">Games</a>
+        <a href="#" id="adminLink" class="text-gray-600 hover:text-indigo-600 transition-colors">Admin</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="bg-indigo-600 text-white py-24">
+    <div class="container text-center">
+      <h1 class="text-5xl font-extrabold leading-tight tracking-tight">Welcome to Fervel Fest</h1>
+      <p class="mt-4 text-xl">Join the ultimate celebration of parties, games, and fun!</p>
+      <button id="registerButton" class="cta-button mt-8 shadow-lg hover:shadow-xl transition-shadow">Register Now</button>
+    </div>
+  </header>
+
+  <!-- About Section -->
+  <main class="container py-12">
+    <section id="about" class="mb-12">
+      <h2 class="section-header">About the Fest</h2>
+      <p class="text-center text-lg mt-8 max-w-2xl mx-auto">
+        Fervel Fest is a one-of-a-kind event bringing together the best in entertainment.
+        From high-energy parties with incredible DJs to thrilling games and competitions,
+        there's something for everyone. Come and make unforgettable memories!
+      </p>
+    </section>
+
+    <hr class="my-12 border-gray-300">
+
+    <!-- Parties Section -->
+    <section id="parties" class="mb-12">
+      <h2 class="section-header">Parties</h2>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mt-8">
+        <div class="card flex flex-col items-center text-center">
+          <span class="game-icon">🎉</span>
+          <h3 class="text-2xl font-semibold text-gray-800">Electro Night</h3>
+          <p class="text-gray-600 mt-2">Dance all night with the best EDM beats from top DJs.</p>
+        </div>
+        <div class="card flex flex-col items-center text-center">
+          <span class="game-icon">🎶</span>
+          <h3 class="text-2xl font-semibold text-gray-800">Retro Groove</h3>
+          <p class="text-gray-600 mt-2">A nostalgic trip with hits from the 80s and 90s.</p>
+        </div>
+        <div class="card flex flex-col items-center text-center">
+          <span class="game-icon">✨</span>
+          <h3 class="text-2xl font-semibold text-gray-800">Glow in the Dark</h3>
+          <p class="text-gray-600 mt-2">Experience a vibrant party with neon lights and special effects.</p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="my-12 border-gray-300">
+
+    <!-- Games Section -->
+    <section id="games" class="mb-12">
+      <h2 class="section-header">Games</h2>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mt-8">
+        <div class="card flex flex-col items-center text-center">
+          <span class="game-icon">🎮</span>
+          <h3 class="text-2xl font-semibold text-gray-800">E-Sports Championship</h3>
+          <p class="text-gray-600 mt-2">Compete in a high-stakes tournament for a grand prize.</p>
+        </div>
+        <div class="card flex flex-col items-center text-center">
+          <span class="game-icon">🎯</span>
+          <h3 class="text-2xl font-semibold text-gray-800">Laser Tag Battle</h3>
+          <p class="text-gray-600 mt-2">Team up and dominate the arena in an intense laser tag match.</p>
+        </div>
+        <div class="card flex flex-col items-center text-center">
+          <span class="game-icon">🎲</span>
+          <h3 class="text-2xl font-semibold text-gray-800">Board Game Bonanza</h3>
+          <p class="text-gray-600 mt-2">Relax and challenge your friends in a variety of board games.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-gray-400 py-8">
+    <div class="container text-center text-sm">
+      <p>&copy; 2024 Fervel Fest. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Registration Modal -->
+  <div id="registerModal" class="modal">
+    <div class="modal-content">
+      <span class="close-button" id="closeRegister">&times;</span>
+      <h2 class="text-2xl font-semibold text-gray-900 mb-4 text-center">Event Registration</h2>
+      <form id="registrationForm">
+        <label for="name" class="block text-sm font-medium text-gray-700">Full Name</label>
+        <input type="text" id="name" name="name" class="form-input" required>
+
+        <label for="email" class="block text-sm font-medium text-gray-700">Email Address</label>
+        <input type="email" id="email" name="email" class="form-input" required>
+
+        <label for="phone" class="block text-sm font-medium text-gray-700">Phone Number</label>
+        <input type="tel" id="phone" name="phone" class="form-input" required>
+
+        <label for="interest" class="block text-sm font-medium text-gray-700">I'm interested in...</label>
+        <select id="interest" name="interest" class="form-select" required>
+          <option value="">Select an option</option>
+          <option value="parties">Parties</option>
+          <option value="games">Games</option>
+          <option value="both">Both Parties and Games</option>
+        </select>
+
+        <button type="submit" class="cta-button w-full mt-4">Register</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Modal -->
+  <div id="adminModal" class="modal">
+    <div class="modal-content">
+      <span class="close-button" id="closeAdmin">&times;</span>
+      <h2 class="text-2xl font-semibold text-gray-900 mb-4 text-center">Admin Panel Login</h2>
+      <div id="login-form">
+        <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+        <input type="password" id="password" class="form-input" required>
+        <button id="loginButton" class="cta-button w-full mt-4">Log In</button>
+      </div>
+      <div id="admin-content" class="hidden">
+        <h3 class="text-xl font-semibold text-gray-900 mt-4 mb-2">Registrations</h3>
+        <div id="registrations-list">
+          <p class="text-center text-gray-500">No registrations yet.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
